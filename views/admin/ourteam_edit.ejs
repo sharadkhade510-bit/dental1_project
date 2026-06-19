@@ -1,0 +1,29 @@
+    <%-include('header.ejs')%>
+     <main class="dashboard-content">
+        <div class="container-fluid px-3 px-lg-4 py-4">
+          <div class="page-heading">
+            <div class="page-heading-copy">
+              <span class="page-icon"><i class="bi bi-file-earmark" aria-hidden="true"></i></span>
+              <div>
+                <p class="eyebrow mb-1">Starter</p>
+                <h1 class="h3 mb-1">our team</h1>
+                <p class="text-muted mb-0">A clean starter page for new admin screens.</p>
+              </div>
+            </div>
+            
+          </div>
+
+          <section class="panel ">
+            <div class="">
+                <form action="/admin/ourteam_save" method="post">
+                    <label>name:-</label>
+                    <input type="text" name="name" value="<%= data.name %>" class="form-control mb-4"/>
+                    <label>position:-</label>
+                    <input type="text" name="position" value="<%= data.position %>" class="form-control mb-4"/>
+                    <button class="btn btn-primary mb-4">save</button>
+                </form> 
+            </div>
+          </section>
+        </div>
+      </main>
+    <%-include('footer.ejs')%>

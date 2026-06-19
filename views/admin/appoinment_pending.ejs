@@ -1,0 +1,62 @@
+<%- include('header.ejs') %>
+<main class="dashboard-content">
+  <div class="container-fluid px-3 px-lg-4 py-4">
+    <div class="page-heading">
+      <div class="page-heading-copy">
+        <span class="page-icon"><i class="bi bi-file-earmark" aria-hidden="true"></i></span>
+        <div>
+          <p class="eyebrow mb-1">Starter</p>
+          <h1 class="h3 mb-1">Appointment Pending</h1>
+          <p class="text-muted mb-0">A clean starter page for new admin screens.</p>
+        </div>
+      </div>
+    </div>
+
+    <section class="panel">
+      <div class="">
+        <table class="table table-border align-middle mt-5 table-info">
+          <tr>
+            <form action="appoinment_search" method="get">
+              <label>from</label>
+              <input type="date" name="from_date" />
+              <label>to</label>
+              <input type="date"  name="to_date"/>
+              <label>Status</label>
+              <select name="status">
+                  <option>choose</option>
+                  <option>pending</option>
+                  <option>confirm</option>
+                  <option>reject</option>
+              </select>
+              <button>Search</button>
+            </form>
+            <th>Sr. No.</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Service ID</th>
+            <th>Date</th>   <!-- येथे साधा header ठेवला -->
+            <th>Status</th>
+            <th>Acttion</th>
+          </tr>
+          <% for (var i = 0; i<data.length; i++) { %>
+            <tr>
+              <td><%= i + 1 %></td>
+              <td><%= data[i].name %></td>
+              <td><%= data[i].email %></td>
+              <td><%= data[i].service_id %></td>
+              <td>
+                <%= new Date(data[i].appoinment_date).toLocaleDateString('en-GB').replace(/\//g, '-') %>
+              </td>
+              <td><%= data[i].status %></td>
+              <td>
+                    <a href="/admin/appointment_confirm/<%= data[i].aid %>" class="btn btn-success btn-sm">Confirm</a>
+                    <a href="/admin/appointment_reject/<%= data[i].aid %>" class="btn btn-danger btn-sm">Reject</a>
+             </td>
+            </tr>
+          <% } %>
+        </table>
+      </div>
+    </section>
+  </div>
+</main>
+<%- include('footer.ejs') %>

@@ -1,0 +1,49 @@
+    <%-include('header.ejs')%>
+     <main class="dashboard-content">
+        <div class="container-fluid px-3 px-lg-4 py-4">
+          <div class="page-heading">
+            <div class="page-heading-copy">
+              <span class="page-icon"><i class="bi bi-file-earmark" aria-hidden="true"></i></span>
+              <div>
+                <p class="eyebrow mb-1">Starter</p>
+                <h1 class="h3 mb-1">our team</h1>
+                <p class="text-muted mb-0">A clean starter page for new admin screens.</p>
+              </div>
+            </div>
+            
+          </div>
+
+          <section class="panel ">
+            <div class="">
+                <form action="/admin/ourteam_save" method="post">
+                    <label>name:-</label>
+                    <input type="text" name="name" class="form-control mb-4"/>
+                    <label>position:-</label>
+                    <input type="text" name="position" class="form-control mb-4"/>
+                    <button class="btn btn-primary mb-4">save</button>
+                </form>
+
+                <table class="table table-border  align-middle mt-5 table-info">
+                    <tr>
+                      <th>sr.no</th>
+                      <th>name</th>
+                      <th>position</th>
+                      <th>status</th>
+                    </tr>
+                    <% for (var i = 0; i < data.length; i++) { %>
+                      <tr>
+                        <td><%= i + 1 %></td>
+                        <td><%= data[i].name %></td>
+                        <td><%= data[i].position %></td>
+                        <td>
+                          <a href="/admin/ourteam_edit/<%= data[i].tid %>"><button class="btn btn-warning">edit</button></a>
+                          <a href="/admin/ourteam_delete/<%= data[i].tid %>"><button class="btn btn-danger">delete</button></a>
+                        </td>
+                      </tr>
+                      <% } %>
+                </table>   
+            </div>
+          </section>
+        </div>
+      </main>
+    <%-include('footer.ejs')%>

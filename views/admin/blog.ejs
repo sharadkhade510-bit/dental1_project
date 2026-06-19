@@ -1,0 +1,59 @@
+    <%-include('header.ejs')%>
+     <main class="dashboard-content">
+        <div class="container-fluid px-3 px-lg-4 py-4">
+          <div class="page-heading">
+            <div class="page-heading-copy">
+              <span class="page-icon"><i class="bi bi-file-earmark" aria-hidden="true"></i></span>
+              <div>
+                <p class="eyebrow mb-1">Starter</p>
+                <h1 class="h3 mb-1">blog</h1>
+                <p class="text-muted mb-0">A clean starter page for new admin screens.</p>
+              </div>
+            </div>
+            
+          </div>
+
+          <section class="panel ">
+            <div class="">
+                <form action="/admin/blog_save" method="post" enctype="multipart/form-data">
+                    <label>photo</label>
+                    <input type="file" name="bphoto" class="form-control mb-4" >
+                    <label>date</label>
+                    <input type="date" name="bdate" class="form-control mb-4" >
+                    <label>title</label>
+                    <input type="text" name="btitle" class="form-control mb-4" >
+                    <label>description</label>
+                    <input type="text" name="bdescription" class="form-control mb-4" >
+                    <button type="submit" class="btn btn-primary">submit</button>
+                </form>
+
+                <table class="table table-border  align-middle mt-5 table-info">
+                    <tr>
+                      <th>sr.no</th>
+                      <th>photo</th>
+                      <th>date</th>
+                      <th>title</th>
+                      <th>description</th>
+                      <th>status</th>
+                    </tr>
+                    <% for (var i = 0; i < data.length; i++) { %>
+                      <tr>
+                        <td><%= i + 1 %></td>
+                        <td>
+                          <img src="/images/<%= data[i].bphoto %>" height="70px" />
+                        </td>
+                        <td><%= data[i].bdate %></td>
+                        <td><%= data[i].btitle %></td>
+                        <td><%= data[i].bdescription %></td>
+                        <td>
+                          <a href="/admin/blog_edit/<%= data[i].bid %>"<button class="btn btn-warning">edit</button></a>
+                          <a href="/admin/blog_delete/<%= data[i].bid %>/<%= data[i].bphoto %>"<button class="btn btn-danger">delete</button></a>
+
+                        </td>
+                      <% } %>
+                </table>
+            </div>
+          </section>
+        </div>
+      </main>
+    <%-include('footer.ejs')%>

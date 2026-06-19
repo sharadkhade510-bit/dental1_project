@@ -1,0 +1,44 @@
+<%- include('header.ejs') %>
+<main class="dashboard-content">
+  <div class="container-fluid px-3 px-lg-4 py-4">
+    <div class="page-heading">
+      <div class="page-heading-copy">
+        <span class="page-icon"><i class="bi bi-file-earmark" aria-hidden="true"></i></span>
+        <div>
+          <p class="eyebrow mb-1">Starter</p>
+          <h1 class="h3 mb-1">Appointment reject</h1>
+          <p class="text-muted mb-0">A clean starter page for new admin screens.</p>
+        </div>
+      </div>
+    </div>
+
+    <section class="panel">
+      <div class="">
+        <table class="table table-border align-middle mt-5 table-info">
+          <tr>
+            <th>Sr. No.</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Service ID</th>
+            <th>Date</th>   <!-- येथे साधा header ठेवला -->
+            <th>Status</th> <!-- तुम्हाला हवे असल्यास -->
+          </tr>
+          <% for (var i = 0; i<data.length; i++) { %>
+            <tr>
+              <td><%= i + 1 %></td>
+              <td><%= data[i].name %></td>
+              <td><%= data[i].email %></td>
+              <td><%= data[i].service_id %></td>
+              <!-- येथे तारीख फॉरमॅट केली (उदा. 16-06-2026) -->
+              <td>
+                <%= new Date(data[i].appoinment_date).toLocaleDateString('en-GB').replace(/\//g, '-') %>
+              </td>
+              <td><%= data[i].status %></td>
+            </tr>
+          <% } %>
+        </table>
+      </div>
+    </section>
+  </div>
+</main>
+<%- include('footer.ejs') %>

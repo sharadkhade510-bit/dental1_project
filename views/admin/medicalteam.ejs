@@ -1,0 +1,53 @@
+    <%-include('header.ejs')%>
+     <main class="dashboard-content">
+        <div class="container-fluid px-3 px-lg-4 py-4">
+          <div class="page-heading">
+            <div class="page-heading-copy">
+              <span class="page-icon"><i class="bi bi-file-earmark" aria-hidden="true"></i></span>
+              <div>
+                <p class="eyebrow mb-1">Starter</p>
+                <h1 class="h3 mb-1">our medical team</h1>
+                <p class="text-muted mb-0">A clean starter page for new admin screens.</p>
+              </div>
+            </div>
+            
+          </div>
+          <section class="panel">
+            <div class="">
+                <form action="/admin/medicalteam_save" method="post" enctype="multipart/form-data">
+                    <label>name:-</label>
+                    <input type="text" name="mname" class="form-control mb-4"/>
+                    <label>position:-</label>
+                    <input type="text" name="mposition" class="form-control mb-4"/>
+                    <label>image:-</label>
+                    <input type="file" name="mphoto" class="form-control mb-4"/>
+                    <button class="btn btn-primary mb-4">save</button>
+                </form>
+
+                <table class="table table-border  align-middle mt-5 table-info">
+                    <tr>
+                      <th>sr.no</th>
+                      <th>mname</th>
+                      <th>mposition</th>
+                      <th>mphoto</th>
+                      <th>status</th>
+                    </tr>
+                    <% for (var i = 0; i < data.length; i++) { %>
+                      <tr>
+                        <td><%= i + 1 %></td>
+                        <td><%= data[i].mname %></td>
+                        <td><%= data[i].mposition %></td>
+                        <td>
+                          <img src="/images/<%= data[i].mphoto %>" height="70px" />
+                        </td>
+                        <td>
+                          <a href="/admin/medicalteam_edit/<%= data[i].mid %>"<button class="btn btn-warning">edit</button></a>
+                          <a href="/admin/medicalteam_delete/<%= data[i].mid %>/<%= data[i].mphoto %>"<button class="btn btn-danger">delete</button></a>
+                        </td>
+                      <% } %>
+                </table>
+            </div>
+          </section>
+        </div>
+      </main>
+    <%-include('footer.ejs')%>
